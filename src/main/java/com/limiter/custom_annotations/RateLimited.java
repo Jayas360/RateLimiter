@@ -10,4 +10,14 @@ import java.lang.annotation.Target;
 public @interface RateLimited {
     int seconds() default 1;
     int requests() default 0;
+
+    // Unique name for this endpoints bucket
+    String bucketName() default "";
+
+    // Rate limit by user, IP or user per end point
+    LimitBy limitBy() default LimitBy.USER;
+
+    enum LimitBy{
+        USER, IP, USER_AND_ENDPOINT
+    }
 }
